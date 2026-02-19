@@ -1,0 +1,19 @@
+# Secrets – never commit the real .env
+.env
+
+# User-generated content
+uploads/*
+!uploads/.gitkeep
+
+# WordPress default themes (bundled with core, not custom work)
+themes/twentytwenty*/
+themes/index.php
+
+# WordPress bundled plugins
+plugins/akismet/
+plugins/hello.php
+plugins/index.php
+
+# OS noise
+.DS_Store
+Thumbs.db

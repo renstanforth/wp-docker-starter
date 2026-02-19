@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policymap [
+  <!ELEMENT policymap (policy)+>
+  <!ATTLIST policymap xmlns CDATA #FIXED ''>
+  <!ELEMENT policy EMPTY>
+  <!ATTLIST policy xmlns CDATA #FIXED ''
+    domain  NMTOKEN #REQUIRED
+    name    NMTOKEN #IMPLIED
+    pattern CDATA   #IMPLIED
+    rights  NMTOKEN #IMPLIED
+    value   CDATA   #IMPLIED>
+]>
+<policymap>
+
+  <!-- ── Resource limits (mirrors production) ─────────────────────────────── -->
+  <policy domain="resource" name="temporary-path" value="/tmp"/>
+  <policy domain="resource" name="memory"         value="1GiB"/>
+  <policy domain="resource" name="map"            value="2GiB"/>
+  <policy domain="resource" name="area"           value="256MB"/>
+  <policy domain="resource" name="disk"           value="2GiB"/>
+  <policy domain="resource" name="file"           value="768"/>
+  <policy domain="resource" name="thread"         value="1"/>
+  <policy domain="resource" name="time"           value="120"/>
+
+  <!-- ── Harden remote access (block URL delegates) ───────────────────────── -->
+  <policy domain="delegate" rights="none" pattern="URL"/>
+  <policy domain="delegate" rights="none" pattern="HTTPS"/>
+  <policy domain="delegate" rights="none" pattern="HTTP"/>
+  <policy domain="path"     rights="none" pattern="@*"/>
+
+  <!-- ── Allow document formats WordPress needs (PDF thumbnails, EPS, etc.) ─ -->
+  <!-- Debian 12 ships a restrictive default that blocks these; re-enable them  -->
+  <policy domain="coder" rights="read|write" pattern="PDF"/>
+  <policy domain="coder" rights="read|write" pattern="PS"/>
+  <policy domain="coder" rights="read|write" pattern="EPS"/>
+  <policy domain="coder" rights="read|write" pattern="XPS"/>
+
+</policymap>
