@@ -48,13 +48,20 @@ services:
       - ./uploads:/var/www/html/wp-content/uploads
     networks:
       - wp_net
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm -t 2>&1 | grep -q 'successful'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   # ── nginx 1.24 ───────────────────────────────────────────────────────────────
   nginx:
     image: nginx:1.24
     restart: unless-stopped
     depends_on:
-      - wordpress
+      wordpress:
+        condition: service_healthy
     ports:
       - "${HTTP_PORT:-80}:80"
     volumes:
