@@ -43,6 +43,7 @@ services:
         define('WP_HOME',    'http://${DOMAIN:-localhost}');
         define('WP_SITEURL', 'http://${DOMAIN:-localhost}');
         define('APP_CHALLENGE_GITHUB_TOKEN', getenv_docker('APP_CHALLENGE_GITHUB_TOKEN', ''));
+        define('WP_ENVIRONMENT_TYPE', getenv_docker('WP_ENVIRONMENT_TYPE', 'local'));
     volumes:
       - wordpress_data:/var/www/html
       # Mount only the parts you'll actively develop so the WP core stays managed
