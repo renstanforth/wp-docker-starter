@@ -51,6 +51,7 @@ services:
       - ./uploads:/var/www/html/wp-content/uploads
       # 30 Apps in 30 Days: Day 1 plugin, developed in its own repo
       - ${APP_CHALLENGE_PLUGIN_PATH:-../30-apps-30-days/day-01-randomizer}:/var/www/html/wp-content/plugins/app-challenge
+      - ../30-apps-30-days/day-02-quote-of-the-day:/var/www/html/wp-content/plugins/quote-of-the-day
     networks:
       - wp_net
     healthcheck:
@@ -75,6 +76,7 @@ services:
       - ./plugins:/var/www/html/wp-content/plugins:ro
       - ./uploads:/var/www/html/wp-content/uploads:ro
       - ${APP_CHALLENGE_PLUGIN_PATH:-../30-apps-30-days/day-01-randomizer}:/var/www/html/wp-content/plugins/app-challenge:ro
+      - ../30-apps-30-days/day-02-quote-of-the-day:/var/www/html/wp-content/plugins/quote-of-the-day:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - wp_net
@@ -95,6 +97,7 @@ services:
       - ./themes:/var/www/html/wp-content/themes
       - ./uploads:/var/www/html/wp-content/uploads
       - ${APP_CHALLENGE_PLUGIN_PATH:-../30-apps-30-days/day-01-randomizer}:/var/www/html/wp-content/plugins/app-challenge
+      - ../30-apps-30-days/day-02-quote-of-the-day:/var/www/html/wp-content/plugins/quote-of-the-day
     networks:
       - wp_net
 
